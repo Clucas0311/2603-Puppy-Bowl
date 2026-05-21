@@ -121,22 +121,67 @@ function pickAPuppy() {
     return $p;
   }
 
+  //New puppies dont get assigned a team, this was breaking the render
+  //added a ? operator. This says if selectedpuppy has a team, show the team name
+  //if it does not set it to unassigned.
   const $puppy = document.createElement("section");
   $puppy.innerHTML = `
 <img alt="a picture of ${selectedPuppy.name} the ${selectedPuppy.breed}" src="${selectedPuppy.imageUrl}">
 <p>Name ${selectedPuppy.name}</p>
 <p>ID:${selectedPuppy.id}</p>
 <p>Breed:${selectedPuppy.breed}</p>
-<p>Team:${selectedPuppy.team.name}</p>
+<p>Team:${selectedPuppy.team?.name || "Free Agent"}</p>
 <p>Status:${selectedPuppy.status}</p>
 <button id="delete">Remove player</button>
 `;
-
+  //This adds an event listener to the the button in this section
+  //it should then pass the ID of the selected puppy to the remove function
   const $delete = $puppy.querySelector("button#delete");
   $delete.addEventListener("click", async function (event) {
     await removePuppy(selectedPuppy.id);
   });
   return $puppy;
+}
+
+//This creates a form and capture the users input to create a new puppy player
+function NewPuppyPlayer() {
+  const $form = document.createElement("form");
+  $form.innerHTML = `
+    <label>
+Name:
+  <input name="name" required />
+</label>
+<label>
+Breed:
+  <input name="breed" required />
+</label>
+<label>
+Status:
+
+  <select name="status" required>
+  <option value="bench">Bench</option>
+  <option value="field">Field</option>
+  </select>
+</label>
+<label>
+Image URL:
+  <input name="imageUrl" required />
+</label>
+<button id="addPuppy">Add Puppy to Roster</button>
+    `;
+
+  $form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const data = new FormData($form);
+    addPuppy({
+      name: data.get("name"),
+      breed: data.get("breed"),
+      status: data.get("status"),
+      imageUrl: data.get("imageUrl"),
+    });
+  });
+  return $form;
 }
 
 //=====Render=====
@@ -159,7 +204,7 @@ function render() {
 
   $app.querySelector("PuppyList").replaceWith(fullPuppyList());
   $app.querySelector("selectedPuppy").replaceWith(pickAPuppy());
-  //   $app.querySelector("FINDTHIS").replaceWith(replaceWithTHis());
+  $app.querySelector("NewPuppyForm").replaceWith(NewPuppyPlayer());
   //   $app.querySelector("FINDTHIS").replaceWith(replaceWithTHis());
 }
 
