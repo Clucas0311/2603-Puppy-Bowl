@@ -25,11 +25,12 @@ async function getPuppies() {
   }
 }
 //function to get the details of a single player puppy
+//it gets used in the PuppyListItem function and passed a puppy ID of the cliked puppy
 async function getPuppy(id) {
   try {
     const response = await fetch(API + PLAYERS + "/" + id);
     const result = await response.json();
-    selectedPuppy = result.data.players;
+    selectedPuppy = result.data.player;
     render();
   } catch (e) {
     console.error("There was an error in getPuppy", e);
@@ -96,6 +97,10 @@ function puppyListItem(puppy) {
   return $li;
 }
 
+//This builds a ul tag, will be used in render to build list
+//add a puppies class to the ul to be used for styling
+//it then maps through the puppies array using the puppylistItem function
+//this is then used to spread the results into the ul with replace children
 function fullPuppyList() {
   const $ul = document.createElement("ul");
   $ul.classList.add("puppies");
@@ -104,6 +109,34 @@ function fullPuppyList() {
   $ul.replaceChildren(...$puppies);
 
   return $ul;
+}
+
+//this funtion lets a puppy be clicked on and shows details.
+//if there is no currently selected puppy, text is displayed instead
+//it builds out the HTMl so that I can be called on in the render
+function pickAPuppy() {
+  if (!selectedPuppy) {
+    const $p = document.createElement("p");
+    $p.textContent = "Click on a player to see their stats";
+    return $p;
+  }
+
+  const $puppy = document.createElement("section");
+  $puppy.innerHTML = `
+<img alt="a picture of ${selectedPuppy.name} the ${selectedPuppy.breed}" src="${selectedPuppy.imageUrl}">
+<p>Name ${selectedPuppy.name}</p>
+<p>ID:${selectedPuppy.id}</p>
+<p>Breed:${selectedPuppy.breed}</p>
+<p>Team:${selectedPuppy.team.name}</p>
+<p>Status:${selectedPuppy.status}</p>
+<button id="delete">Remove player</button>
+`;
+
+  const $delete = $puppy.querySelector("button#delete");
+  $delete.addEventListener("click", async function (event) {
+    await removePuppy(selectedPuppy.id);
+  });
+  return $puppy;
 }
 
 //=====Render=====
@@ -125,7 +158,7 @@ function render() {
       </main>`;
 
   $app.querySelector("PuppyList").replaceWith(fullPuppyList());
-  //   $app.querySelector("FINDTHIS").replaceWith(replaceWithTHis());
+  $app.querySelector("selectedPuppy").replaceWith(pickAPuppy());
   //   $app.querySelector("FINDTHIS").replaceWith(replaceWithTHis());
   //   $app.querySelector("FINDTHIS").replaceWith(replaceWithTHis());
 }
