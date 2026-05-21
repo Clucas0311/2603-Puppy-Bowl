@@ -12,6 +12,7 @@ let selectedPuppy;
 //=====API=====
 
 //===get===
+//function to get all the player puppies from the API
 async function getPuppies() {
   try {
     const response = await fetch(API + PLAYERS);
@@ -22,7 +23,7 @@ async function getPuppies() {
     console.error("There was an error in getPuppies", e);
   }
 }
-
+//function to get the details of a single player puppy 
 async function getPuppy(id) {
   try {
     const response = await fetch(API + PLAYERS + "/" + id);
@@ -33,7 +34,7 @@ async function getPuppy(id) {
     console.error("There was an error in getPuppy", e);
   }
 }
-
+//function to get all the teams from the api
 async function getTeams() {
   try {
     const response = await fetch(API + TEAMS);
@@ -46,6 +47,7 @@ async function getTeams() {
 }
 
 //===post===
+//function to add a new puppy player to the api
 async function addPlayer(newPlayer) {
   try {
     await fetch(API + PLAYERS, {
@@ -60,6 +62,7 @@ async function addPlayer(newPlayer) {
 }
 
 //===delete===
+//function to remove a player from the API
 async function removePlayer(id) {
   try {
     await fetch(API + PLAYERS + "/" + id, {
@@ -71,3 +74,27 @@ async function removePlayer(id) {
     console.error("There was an error on removePLayer", e);
   }
 }
+
+//=====Compnents======
+
+
+//=====Render=====
+function render(){
+    const $app = document.querySelector(#app);
+    $app.innerHTML=``
+
+
+    $app.querySelector("FINDTHIS").replaceWith(replaceWithTHis());
+}
+
+
+//=====Initializer=====
+//This function calls everything and gets the page started
+async function init(){
+    await getPuppies();
+    await getTeams();
+    render();
+}
+
+//calling the initilizer function
+init()
