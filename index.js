@@ -18,7 +18,7 @@ async function getAllPlayers() {
   try {
     const response = await fetch(API.players);
     const result = await response.json();
-    return result.data;
+    return result.data.players;
   } catch (error) {
     console.error("There was an error fetching all players", error);
   }
@@ -31,7 +31,7 @@ const getIndividualPlayer = async (id) => {
     const response = await fetch(`${API.players}/${id}`);
     const result = await response.json();
 
-    selectedPlayer = result.data;
+    selectedPlayer = result.data.player;
 
     render();
   } catch (error) {
@@ -93,21 +93,67 @@ function SelectedPlayer() {
   if (!selectedPlayer) {
     const $p = document.createElement("p");
     $p.textContent = "Please click a player to view their stats";
-    return $pl;
+    return $p;
   }
 
   const $section = document.createElement("section");
   $section.classList.add("selected-player");
 
   $section.innerHTML = `
-    <h3>${selectedPlayer.name}<h3>
-    <h4>${selectedPlayer.breed}</h4>
-    <p>${selectedPlayer.status}</p>
+    <h2>${selectedPlayer.name}</h2>
+    <h4>Breed: ${selectedPlayer.breed}</h4>
+    <p>Status: ${selectedPlayer.status}</p>
+    <p>ID: #${selectedPlayer.teamId}</p>
     <figure>
     <img alt="${selectedPlayer.name}" src ="${selectedPlayer.imageUrl}" />
     </figure>
-    <p>#${selectedPlayer.teamId}</p>
     `;
 
   return $section;
 }
+
+function PlayerCollection() {
+  const $collection = document.createElement("article");
+  $collection.classList.add("players");
+
+  const $players = players.map(RosterCard);
+
+  $collection.replaceChildren(...$players);
+
+  return $collection;
+}
+
+// render
+
+function render() {
+  const $app = document.querySelector("#app");
+
+  $app.innerHTML = `
+    <h1>The Puppy Bowl</h1>
+
+    <main>
+    
+    
+    <section>
+        <h2>Puppy Competitors</h2>
+        <PlayerList></PlayerList>
+    </section>    
+    
+    <section>
+        <h2>Player Stats</h2>
+        <SelectedPlayer></SelectedPlayer>
+    </section>
+
+
+    </main>
+    `;
+
+  $app.querySelector("PlayerList").replaceWith(PlayerList());
+  $app.querySelector("SelectedPlayer").replaceWith(SelectedPlayer());
+}
+
+async function init() {
+  players = await getAllPlayers();
+  render();
+}
+init();
