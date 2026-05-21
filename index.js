@@ -10,9 +10,10 @@ const API = {
 // state
 
 let players = [];
+let teams = [];
 let selectedPlayer = null;
 
-// =get all players=
+// =get all players= fetch
 
 async function getAllPlayers() {
   try {
@@ -21,6 +22,16 @@ async function getAllPlayers() {
     return result.data.players;
   } catch (error) {
     console.error("There was an error fetching all players", error);
+  }
+}
+
+async function getTeams() {
+  try {
+    const response = await fetch(API.teams);
+    const result = await response.json();
+    return result.data.teams;
+  } catch (error) {
+    console.error("There was an error fetching all teams", error);
   }
 }
 
@@ -38,6 +49,16 @@ const getIndividualPlayer = async (id) => {
     console.error("There was an error GETting individual player", error);
   }
 };
+
+// =get team name=
+function getTeamName(teamId) {
+  const foundTeam = teams.find((team) => team.id === teamId);
+
+  if (!foundTeam) {
+    return "Unassigned";
+  }
+  return foundTeam.name;
+}
 
 // components
 
@@ -70,16 +91,15 @@ function RosterCard(player) {
   $card.classList.add("player");
 
   $card.innerHTML = `
-    <h2>${player.name}</h2>
+    <h3>${player.name}</h3>
         
     <p>${player.breed}</p>
     <p>${player.status}</p>
-    
+    <p>#${player.id}</p>
+    <p>Team Name: ${getTeamName(player.teamId)}</p>
     <figure>
         <img alt="${player.name}" src="${player.imageUrl}" />
     </figure>
-        
-    <p>#${player.teamId}</p>
     `;
   $card.addEventListener("click", async function () {
     console.log("click");
@@ -100,10 +120,11 @@ function SelectedPlayer() {
   $section.classList.add("selected-player");
 
   $section.innerHTML = `
-    <h2>${selectedPlayer.name}</h2>
-    <h4>Breed: ${selectedPlayer.breed}</h4>
+    <h3>${selectedPlayer.name}</h3>
+    <p>Breed: ${selectedPlayer.breed}</p>
+    <p>ID: #${selectedPlayer.id}</p>
     <p>Status: ${selectedPlayer.status}</p>
-    <p>ID: #${selectedPlayer.teamId}</p>
+    <p>Team Name: ${getTeamName(selectedPlayer.teamId)}</p>
     <figure>
     <img alt="${selectedPlayer.name}" src ="${selectedPlayer.imageUrl}" />
     </figure>
@@ -154,6 +175,7 @@ function render() {
 
 async function init() {
   players = await getAllPlayers();
+  teams = await getTeams();
   render();
 }
 init();

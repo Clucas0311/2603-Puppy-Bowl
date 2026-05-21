@@ -1,0 +1,23 @@
+* {
+  background-color: black;
+  color: white;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Graduate", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+section,
+p,
+li,
+ul {
+  font-family: "Alumni Sans SC", sans-serif;
+  font-size: x-large;
+  font-optical-sizing: auto;
+  font-weight: 550;
+  font-style: normal;
+}
