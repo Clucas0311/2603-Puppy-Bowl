@@ -169,8 +169,29 @@ Status:
 Image URL:
   <input name="imageUrl" />
 </label>
+<label>
+Team:
+
+  <select id="team" name="teamId">
+  <option value="">Free Agent</option>
+  </select>
+</label>
 <button id="addPuppy">Add Puppy to Roster</button>
+
+
     `;
+  //OPTIONAL EXERCISE
+  //This function loops through the teams array gotten from the API
+  //It then creates an option tag
+  //the option tag is given a value of team ID, this is what is collect from the form for the post
+  //but the option displays the team name to the user
+  //the default option is already built into the form creation.
+  teams.forEach((team) => {
+    const $option = document.createElement("option");
+    $option.value = team.id;
+    $option.textContent = team.name;
+    $form.querySelector("select#team").append($option);
+  });
 
   $form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -181,6 +202,7 @@ Image URL:
       breed: data.get("breed"),
       status: data.get("status"),
       imageUrl: data.get("imageUrl"),
+      teamId: data.get("teamId"),
     });
   });
   return $form;
