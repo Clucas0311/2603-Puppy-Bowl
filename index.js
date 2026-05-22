@@ -125,7 +125,9 @@ function pickAPuppy() {
   //added a ? operator. This says if selectedpuppy has a team, show the team name
   //if it does not set it to unassigned.
   const $puppy = document.createElement("section");
+  $puppy.classList.add("highlightedPlayer");
   $puppy.innerHTML = `
+  <h2>Player Info</h2>
 <img alt="a picture of ${selectedPuppy.name} the ${selectedPuppy.breed}" src="${selectedPuppy.imageUrl}">
 <p>Name ${selectedPuppy.name}</p>
 <p>ID:${selectedPuppy.id}</p>
@@ -165,7 +167,7 @@ Status:
 </label>
 <label>
 Image URL:
-  <input name="imageUrl" required />
+  <input name="imageUrl" />
 </label>
 <button id="addPuppy">Add Puppy to Roster</button>
     `;
@@ -197,7 +199,6 @@ function render() {
           <NewPuppyForm></NewPuppyForm>
         </section>
         <section id="selectedPlayer">
-          <h2>Player Info</h2>
           <selectedPuppy></selectedPuppy>
         </section>
       </main>`;
