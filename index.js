@@ -71,6 +71,7 @@ async function removePuppy(id) {
       method: "DELETE",
     });
     selectedPuppy = undefined;
+    render();
     getPuppies();
   } catch (e) {
     console.error("There was an error on removePuppy", e);
