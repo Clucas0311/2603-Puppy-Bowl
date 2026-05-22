@@ -25,6 +25,36 @@ async function getAllPlayers() {
   }
 }
 
+// add & delete player
+
+async function addPlayer(player) {
+  try {
+    await fetch(API.players, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(player),
+    });
+    players = await getAllPlayers();
+    render();
+  } catch (error) {
+    console.error("There was an error POSTing player", error);
+  }
+}
+
+async function deletePlayer(id) {
+  try {
+    await fetch(`${API.players}/${id}`, {
+      method: "DELETE",
+    });
+    selectedPlayer = undefined;
+
+    players = await getAllPlayers();
+    render();
+  } catch (error) {
+    console.error("There was an error deleting player", error);
+  }
+}
+
 async function getTeams() {
   try {
     const response = await fetch(API.teams);
@@ -61,6 +91,56 @@ function getTeamName(teamId) {
 }
 
 // components
+
+// new player signup sheet
+
+function NewPlayerForm() {
+  const $form = document.createElement("form");
+
+  $form.innerHTML = `
+            <label>
+                Name
+                <input name="name" type="text" required />
+            </label>
+
+            <label>
+                Breed
+                <input name="breed" required />
+            </label>
+
+            <label>
+                Status
+                <select name="status">
+                    <option value="bench">Bench</option>
+                    <option value="field">Field</option>
+                </select>
+            </label>
+
+            <label>            
+                Image Url
+                <input name="imageUrl" type="text" required />
+            </label>
+            
+            <button>Add Player</button>
+            `;
+
+  $form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const data = new FormData($form);
+
+    const newPlayer = {
+      name: data.get("name"),
+      breed: data.get("breed"),
+      status: data.get("status"),
+      imageUrl: data.get("imageUrl"),
+    };
+
+    addPlayer(newPlayer);
+  });
+
+  return $form;
+}
 
 function PlayerListItem(player) {
   const $li = document.createElement("li");
@@ -128,7 +208,14 @@ function SelectedPlayer() {
     <figure>
     <img alt="${selectedPlayer.name}" src ="${selectedPlayer.imageUrl}" />
     </figure>
+    <button>Delete Player</button>
     `;
+
+  const $delete = $section.querySelector("button");
+
+  $delete.addEventListener("click", async function () {
+    await deletePlayer(selectedPlayer.id);
+  });
 
   return $section;
 }
@@ -158,7 +245,12 @@ function render() {
     <section>
         <h2>Puppy Competitors</h2>
         <PlayerList></PlayerList>
-    </section>    
+    </section>  
+    
+    <section>
+        <h2>Add a New Player</h2>
+        <NewPlayerForm></NewPlayerForm>
+    </section>
     
     <section>
         <h2>Player Stats</h2>
@@ -171,6 +263,7 @@ function render() {
 
   $app.querySelector("PlayerList").replaceWith(PlayerList());
   $app.querySelector("SelectedPlayer").replaceWith(SelectedPlayer());
+  $app.querySelector("NewPlayerForm").replaceWith(NewPlayerForm());
 }
 
 async function init() {
