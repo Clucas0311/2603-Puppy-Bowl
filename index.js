@@ -12,6 +12,7 @@ const API = {
 let players = [];
 let teams = [];
 let selectedPlayer = null;
+let selectedMessage = "Please click a player to see their stats";
 
 // =get all players= fetch
 
@@ -46,7 +47,8 @@ async function deletePlayer(id) {
     await fetch(`${API.players}/${id}`, {
       method: "DELETE",
     });
-    selectedPlayer = undefined;
+    selectedPlayer = null;
+    selectedMessage = "This player has been removed from the roster";
 
     players = await getAllPlayers();
     render();
@@ -111,8 +113,16 @@ function NewPlayerForm() {
             <label>
                 Status
                 <select name="status">
+                    <option value=""><~Select Player Status~></option>
                     <option value="bench">Bench</option>
                     <option value="field">Field</option>
+                </select>
+            </label>
+
+            <label>
+                Team
+                <select name="teamId">
+                <option value="">No Team</option>
                 </select>
             </label>
 
@@ -124,6 +134,21 @@ function NewPlayerForm() {
             <button>Add Player</button>
             `;
 
+  const $teamSelect = $form.querySelector('select[name="teamId"]');
+
+  function passTeamThrough(team) {
+    const $option = document.createElement("option");
+
+    $option.value = team.id;
+    $option.textContent = team.name;
+
+    return $option;
+  }
+
+  const $teamChoices = teams.map(passTeamThrough);
+
+  $teamSelect.append(...$teamChoices);
+
   $form.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -133,6 +158,7 @@ function NewPlayerForm() {
       name: data.get("name"),
       breed: data.get("breed"),
       status: data.get("status"),
+      teamId: data.get("teamId"),
       imageUrl: data.get("imageUrl"),
     };
 
@@ -172,14 +198,13 @@ function RosterCard(player) {
 
   $card.innerHTML = `
     <h3>${player.name}</h3>
-        
     <p>${player.breed}</p>
     <p>${player.status}</p>
-    <p>#${player.id}</p>
     <p>Team Name: ${getTeamName(player.teamId)}</p>
     <figure>
         <img alt="${player.name}" src="${player.imageUrl}" />
     </figure>
+    <p>#${player.id}</p>
     `;
   $card.addEventListener("click", async function () {
     console.log("click");
@@ -190,24 +215,24 @@ function RosterCard(player) {
 }
 
 function SelectedPlayer() {
-  if (!selectedPlayer) {
-    const $p = document.createElement("p");
-    $p.textContent = "Please click a player to view their stats";
-    return $p;
-  }
-
   const $section = document.createElement("section");
   $section.classList.add("selected-player");
+
+  if (!selectedPlayer) {
+    const $p = document.createElement("p");
+    $p.textContent = selectedMessage;
+    return $p;
+  }
 
   $section.innerHTML = `
     <h3>${selectedPlayer.name}</h3>
     <p>Breed: ${selectedPlayer.breed}</p>
-    <p>ID: #${selectedPlayer.id}</p>
     <p>Status: ${selectedPlayer.status}</p>
     <p>Team Name: ${getTeamName(selectedPlayer.teamId)}</p>
     <figure>
     <img alt="${selectedPlayer.name}" src ="${selectedPlayer.imageUrl}" />
     </figure>
+    <p>ID: #${selectedPlayer.id}</p>
     <button>Delete Player</button>
     `;
 
@@ -237,24 +262,24 @@ function render() {
   const $app = document.querySelector("#app");
 
   $app.innerHTML = `
-    <h1>The Puppy Bowl</h1>
+    <h1 class="header">The Puppy Bowl</h1>
 
     <main>
     
     
     <section>
-        <h2>Puppy Competitors</h2>
+        <h2 class="puppycompetitors">Puppy Competitors</h2>
         <PlayerList></PlayerList>
     </section>  
     
     <section>
-        <h2>Add a New Player</h2>
-        <NewPlayerForm></NewPlayerForm>
-    </section>
-    
-    <section>
-        <h2>Player Stats</h2>
+        <h2 class="playerstats">Player Stats</h2>
         <SelectedPlayer></SelectedPlayer>
+    </section>
+
+    <section>
+        <h2 class="addnewplayer">Add a New Player</h2>
+        <NewPlayerForm></NewPlayerForm>
     </section>
 
 

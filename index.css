@@ -1,23 +1,118 @@
 * {
-  background-color: black;
-  color: white;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: black;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.players {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+a {
+  text-decoration: none;
 }
 
 h1,
 h2,
 h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
   font-family: "Graduate", serif;
   font-weight: 400;
   font-style: normal;
 }
 
-section,
+figure {
+  display: flex;
+  justify-content: center;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+section {
+  display: grid;
+  justify-content: center;
+  gap: 1rem;
+}
+
 p,
-li,
-ul {
+ul,
+form {
   font-family: "Alumni Sans SC", sans-serif;
   font-size: x-large;
   font-optical-sizing: auto;
   font-weight: 550;
   font-style: normal;
+  display: grid;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+form input,
+form select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+}
+
+button {
+  background-color: dodgerblue;
+  color: white;
+  border: 2px solid #53af1dbf;
+  width: auto;
+  padding: 0.5rem 4rem;
+  margin: 0.5rem;
+  justify-self: center;
+  font-family: "Graduate", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: large;
+}
+
+form button:hover {
+  color: black;
+  background-color: #36810bbf;
+}
+
+.selected-player button:hover {
+  color: black;
+  background-color: crimson;
+  border: 2px solid black;
+}
+
+.header {
+  background-color: #1e90ffbf;
+}
+
+@media (width >= 750px) {
+  .players {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  form {
+    width: 100%;
+  }
+
+  img {
+    width: 100;
+    height: auto;
+  }
 }
