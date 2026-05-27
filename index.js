@@ -3,9 +3,11 @@ const BASE = "https://fsa-puppy-bowl.herokuapp.com/api";
 const COHORT = "/2603-PUPPIES";
 const RESOURCE = "/players";
 const API = BASE + COHORT + RESOURCE;
+const teamAPI = BASE + COHORT + "/teams";
 
 let puppies = [];
 let selectedPuppy = null;
+let teams = [];
 
 async function getPuppies() {
   try {
@@ -57,6 +59,26 @@ async function deletePuppy(id) {
   }
 }
 
+async function getTeam() {
+  try {
+    const response = await fetch(teamAPI);
+    const result = await response.json();
+    teams = result.data;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function getTeamname(teamId) {
+  const puppyTeamFound = teams.find((team) => team.id === teamId);
+
+  if (!puppyTeamFound) {
+    return "Free Agent";
+  } else {
+    return puppyTeamFound.name;
+  }
+}
+
 // COMPONENTS
 
 function PuppyListItem(puppy) {
@@ -84,31 +106,6 @@ function PuppyList() {
   return $ul;
 }
 
-function PuppyStats(puppy) {
-  const $article = document.createElement("article");
-  $article.classList.add("puppy");
-
-  $article.innerHTML = `
-        <h3>${puppy.name}</h3>
-
-        <p>${puppy.breed}</p>
-        <p>${puppy.status}</p>
-        <p>${puppy.id}</p>
-        <p></p>
-        <figure>
-            <img alt="${puppy.name}" src="${puppy.imageUrl}"/>
-        </figure>
-    
-    
-    
-    `;
-  $article.addEventListener("click", async function () {
-    await getPuppy(puppy.id);
-  });
-
-  return $article;
-}
-
 function SelectedPuppy() {
   if (!selectedPuppy) {
     const $p = document.createElement("p");
@@ -123,7 +120,7 @@ function SelectedPuppy() {
     <p> Breed: ${selectedPuppy.breed}</p>
     <p> ID: ${selectedPuppy.id}</p>
     <p> Status: ${selectedPuppy.status}</p>
-    <p> Team Name: </p>
+    <p> Team Name: ${getTeamname(selectedPuppy.teamId)}</p>
     <figure>
         <img alt="${selectedPuppy.name}" src = "${selectedPuppy.imageUrl}"/>
     </figure>
