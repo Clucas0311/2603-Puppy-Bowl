@@ -40,9 +40,9 @@ async function getSinglePlayer(id) {
 }
 
 //Invite a new puppy
-async function addPuppy() {
+async function addPlayer(player) {
   try {
-    await fetch(API, {
+    await fetch(API + RESOURCE, {
       method: "POST",
       headers: { "content-Type": "application/json" },
       body: JSON.stringify(player),
@@ -53,11 +53,11 @@ async function addPuppy() {
   }
 }
 
-//Deletes the artist with the given ID via the API
+//Deletes the player with the given ID via the API
 
 async function removePlayer(id) {
   try {
-    await fetch(`${API}/${id}`, {
+    await fetch(`${API}${RESOURCE}${id}`, {
       method: "DELETE",
     });
     selectedPlayer = undefined;
@@ -108,7 +108,7 @@ function PlayerList() {
   return $ul;
 }
 
-/** Detailed information about the selected artist */
+/** Detailed information about the selected player */
 function PuppyDetails(player) {
   if (!player) {
     const $p = document.createElement("p");
@@ -212,4 +212,3 @@ async function init() {
 }
 
 init();
-// render();
