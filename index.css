@@ -1,0 +1,150 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: whitesmoke;
+  padding: 24px;
+}
+
+#app {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── LEFT PANEL ── */
+.left-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── PLAYER LIST ── */
+.player-list h2 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.player-list ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 2px dashed lightgray;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.player-card:hover {
+  border-color: gray;
+}
+
+.player-card.selected {
+  border-color: black;
+  font-weight: bold;
+}
+
+.player-card img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ── FORM ── */
+.new-player-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.new-player-form h2 {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.new-player-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.new-player-form input,
+.new-player-form select {
+  padding: 8px;
+  border: 1px solid lightgray;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 100%;
+}
+
+.new-player-form button {
+  padding: 10px;
+  background-color: white;
+  border: 1px solid lightgray;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.new-player-form button:hover {
+  background-color: whitesmoke;
+}
+
+/* ── RIGHT PANEL ── */
+.right-panel {
+  flex: 1;
+}
+
+.player-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.player-detail img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.player-detail p {
+  font-size: 15px;
+}
+
+.player-detail strong {
+  margin-right: 8px;
+}
+
+.remove-btn {
+  margin-top: 12px;
+  padding: 10px;
+  width: 100%;
+  background-color: white;
+  border: 1px solid lightgray;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.remove-btn:hover {
+  background-color: whitesmoke;
+}
