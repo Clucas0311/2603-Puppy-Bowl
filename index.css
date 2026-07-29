@@ -1,0 +1,166 @@
+/* === Base === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2933;
+  background: #f5f7fa;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+/* === Layout === */
+main {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === Roster === */
+.roster {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.roster-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px dashed #b9c2cf;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.roster-item:hover {
+  border-color: #6b7684;
+}
+
+.roster-item.selected {
+  border-style: solid;
+  border-color: #2f6fed;
+  box-shadow: 0 2px 8px rgba(47, 111, 237, 0.15);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.roster-item img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #e4e9f0;
+}
+
+/* === Details === */
+.details {
+  padding: 1.5rem;
+  border: 1px solid #e0e5ec;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.details img {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #e4e9f0;
+}
+
+.details h2 {
+  margin-top: 1rem;
+}
+
+.details p {
+  margin: 0.35rem 0;
+}
+
+.placeholder {
+  color: #6b7684;
+  font-style: italic;
+}
+
+.remove-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: #c93b40;
+}
+
+/* === Add-puppy form === */
+.new-player-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  border: 1px solid #e0e5ec;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.new-player-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.new-player-form input,
+.new-player-form select {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #c4ccd7;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.new-player-form button {
+  margin-top: 0.25rem;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #2f6fed;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.new-player-form button:hover {
+  background: #2559c9;
+}
